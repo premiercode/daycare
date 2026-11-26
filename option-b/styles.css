@@ -1595,3 +1595,6 @@ html body > .site-footer.site-footer { padding-bottom: calc(5rem + var(--s-6)); 
 .tabs__choice input:checked + span { background: var(--moss-800); color: var(--on-dark); box-shadow: none; }
 /* Advisory: last chip not faded under the edge mask */
 .site-nav ul { scroll-padding-inline-end: 3rem; }
+html { scroll-padding-top: calc(var(--header-offset, var(--header-h)) + 1rem); }
+.section--moss .ratios :focus-visible { outline-color: var(--walnut); }
+.skip-link:focus-visible { outline-offset: 0; }

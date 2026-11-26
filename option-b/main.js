@@ -18,7 +18,7 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     /* Keep scroll padding equal to the real sticky header height (WCAG 2.4.11) */
-    var setH = function () { doc.style.setProperty("--header-h", header.offsetHeight + "px"); };
+    var setH = function () { doc.style.setProperty("--header-offset", header.offsetHeight + "px"); };
     setH();
     if ("ResizeObserver" in window) new ResizeObserver(setH).observe(header);
     else window.addEventListener("resize", setH);

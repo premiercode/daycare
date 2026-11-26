@@ -1062,3 +1062,4 @@ html body > #main:last-of-type { padding-bottom: 0; }
 html { scroll-padding-top: 6rem; }
 .form input[aria-invalid="true"] { border-color: var(--coral-text); }
 .form input:focus-visible, .form select:focus-visible { border-color: var(--ink); }
+.form input:hover, .form select:hover { border-color: var(--teal); }

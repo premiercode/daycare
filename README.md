@@ -44,6 +44,7 @@ Every option marks these. All of them are samples until the client confirms them
 - `<meta name="robots" content="noindex, nofollow">` on every page
 - The `Disallow: /` block in `robots.txt`
 - The "Design preview" bar, every "Sample" label and the fictional-business footer line, once real details replace them
+- The preview-only form handling: wire the tour form to a real endpoint, add `name` attributes back to every field (including the honeypot, which keeps `tabindex="-1"`, `aria-hidden` and `autocomplete="off"`), and add real reCAPTCHA v3. The preview fields have no `name` on purpose, so nothing is ever sent
 
 ## Notes
 
