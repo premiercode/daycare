@@ -85,6 +85,7 @@
 
   <!-- ===================== HERO / BOOK COVER ===================== -->
   <section class="hero" id="top" aria-labelledby="hero-title">
+   <button type="button" class="motion-toggle" aria-pressed="false" hidden>Pause animation</button>
    <div class="hero__scene">
     <div class="hero__sky" aria-hidden="true">
       <svg class="cloud cloud--1" viewBox="0 0 200 70"><path d="M30 60c-16 0-26-10-22-22 4-11 18-14 26-9 4-16 24-26 42-18 9-14 34-14 44 2 16-6 34 4 34 20 14 2 22 12 18 22-2 4-6 5-10 5z" fill="#fff" opacity=".85"/></svg>
@@ -703,25 +704,29 @@
         <form class="tour-form" action="#preview-only" method="get">
           <div class="field">
             <label for="f-name">Parent name <span aria-hidden="true">*</span></label>
-            <input id="f-name" name="parent_name" type="text" autocomplete="name" required>
+            <input id="f-name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden></p>
           </div>
           <div class="field">
             <label for="f-email">Email <span aria-hidden="true">*</span></label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <input id="f-email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden></p>
           </div>
           <div class="field">
             <label for="f-phone">Phone <span aria-hidden="true">*</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+            <input id="f-phone" type="tel" autocomplete="tel" required aria-describedby="f-phone-err">
+            <p class="field__error" id="f-phone-err" hidden></p>
           </div>
           <div class="field">
             <label for="f-age">Child's age, or birth month and year <span aria-hidden="true">*</span></label>
-            <input id="f-age" name="child_age" type="text" required aria-describedby="f-age-help">
+            <input id="f-age" type="text" required aria-describedby="f-age-help f-age-err">
             <p class="field__help" id="f-age-help">Expecting? Enter your due month.</p>
+            <p class="field__error" id="f-age-err" hidden></p>
           </div>
           <div class="field">
             <label for="f-program">Program</label>
             <!-- PLACEHOLDER: programs offered -->
-            <select id="f-program" name="program">
+            <select id="f-program">
               <option value="">Choose a program</option>
               <option>Infants</option>
               <option>Toddlers</option>
@@ -734,12 +739,12 @@
           </div>
           <div class="field">
             <label for="f-start">Desired start date (month and year)</label>
-            <input id="f-start" name="start_month" type="text" placeholder="e.g. March 2027" autocomplete="off">
+            <input id="f-start" type="text" placeholder="e.g. March 2027" autocomplete="off">
           </div>
           <div class="field field--wide">
             <label for="f-slot">Preferred tour day and time</label>
             <!-- PLACEHOLDER: tour slots (these avoid nap time) -->
-            <select id="f-slot" name="tour_slot" aria-describedby="f-slot-help">
+            <select id="f-slot" aria-describedby="f-slot-help">
               <option value="">Choose a time</option>
               <option>Tuesday, 9:30 AM</option>
               <option>Tuesday, 10:30 AM</option>
@@ -753,7 +758,7 @@
           </div>
           <div class="field field--wide">
             <label for="f-heard">How did you hear about us? <span class="optional">(optional)</span></label>
-            <select id="f-heard" name="heard">
+            <select id="f-heard">
               <option value="">Choose one</option>
               <option>Search engine</option>
               <option>Friend or family</option>
@@ -766,7 +771,7 @@
           <!-- Honeypot: hidden from people, tempting for bots -->
           <div class="hp" aria-hidden="true">
             <label for="f-website">Website</label>
-            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            <input id="f-website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
           <!-- PLACEHOLDER: reCAPTCHA v3 -->

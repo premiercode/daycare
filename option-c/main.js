@@ -27,6 +27,26 @@
     });
   }
 
+  /* A focused element must never sit inside a page that is still waiting to turn in */
+  document.addEventListener("focusin", function (e) {
+    var w = e.target.closest && e.target.closest(".turn.is-waiting");
+    if (w) w.classList.remove("is-waiting");
+  });
+
+  /* Pause control for looping decorative animation (WCAG 2.2.2) */
+  var mt = document.querySelector(".motion-toggle");
+  if (mt && window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    mt.hidden = false;
+    var setM = function (p) {
+      root.classList.toggle("motion-paused", p);
+      mt.setAttribute("aria-pressed", String(p));
+      try { localStorage.setItem("fh-motion-paused", p ? "1" : ""); } catch (e) {}
+    };
+    var saved = false; try { saved = !!localStorage.getItem("fh-motion-paused"); } catch (e) {}
+    setM(saved);
+    mt.addEventListener("click", function () { setM(mt.getAttribute("aria-pressed") !== "true"); });
+  }
+
   /* Schedule tabs (small screens only, via CSS). Without JS both schedules stay visible. */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.sched-tabs [role="tab"]'));
   if (tabs.length) {
@@ -68,16 +88,21 @@
     event.preventDefault();
 
     var firstInvalid = null;
+    var msgs = { "f-name": "Enter your name.", "f-email": "Enter an email address like name@example.com.",
+                 "f-phone": "Enter a phone number.", "f-age": "Enter your child's age, or a birth or due month." };
+    var bad = 0;
     required.forEach(function (field) {
       var ok = field.value.trim() !== "" && field.checkValidity();
+      var err = document.getElementById(field.id + "-err");
       field.setAttribute("aria-invalid", ok ? "false" : "true");
-      if (!ok && !firstInvalid) firstInvalid = field;
+      if (err) { err.hidden = ok; err.textContent = ok ? "" : msgs[field.id] || "Fill in this field."; }
+      if (!ok) { bad++; if (!firstInvalid) firstInvalid = field; }
     });
 
     if (firstInvalid) {
       status.classList.remove("is-shown");
       error.hidden = false;
-      error.textContent = "Please fill in the fields marked with an asterisk.";
+      error.textContent = bad === 1 ? "1 field needs attention." : bad + " fields need attention.";
       firstInvalid.focus();
       return;
     }
@@ -92,8 +117,10 @@
 
   required.forEach(function (field) {
     field.addEventListener("input", function () {
-      if (field.getAttribute("aria-invalid") === "true" && field.value.trim() !== "") {
+      if (field.getAttribute("aria-invalid") === "true" && field.value.trim() !== "" && field.checkValidity()) {
         field.setAttribute("aria-invalid", "false");
+        var err = document.getElementById(field.id + "-err");
+        if (err) { err.hidden = true; err.textContent = ""; }
       }
     });
   });

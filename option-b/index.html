@@ -47,7 +47,7 @@
         <!-- PLACEHOLDER: phone number (sample 555-01xx) -->
         <a class="header-phone" href="tel:+19725550128">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
-          <span class="header-phone__num">(972) 555-0128</span>
+          <span class="visually-hidden">Call </span><span class="header-phone__num">(972) 555-0128</span>
           <span class="sample-tag sample-tag--quiet">Sample</span>
         </a>
         <a class="btn btn--primary btn--sm" href="#tour">Schedule a tour</a>
@@ -580,28 +580,28 @@
 
             <div class="field">
               <label for="f-name">Parent name <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="parent_name" type="text" autocomplete="name" required>
+              <input id="f-name" type="text" autocomplete="name" required>
             </div>
             <div class="field-row">
               <div class="field">
                 <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-email" name="email" type="email" autocomplete="email" required>
+                <input id="f-email" type="email" autocomplete="email" required>
               </div>
               <div class="field">
                 <label for="f-phone">Phone <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+                <input id="f-phone" type="tel" autocomplete="tel" required>
               </div>
             </div>
             <div class="field">
               <label for="f-age">Child's age, or birth month and year <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-age" name="child_age" type="text" required aria-describedby="f-age-hint" placeholder="e.g. 8 months, or March 2025">
+              <input id="f-age" type="text" required aria-describedby="f-age-hint" placeholder="e.g. 8 months, or March 2025">
               <p class="field__hint" id="f-age-hint">Expecting? Enter your due month.</p>
             </div>
             <div class="field-row">
               <div class="field">
                 <label for="f-program">Program</label>
                 <!-- PLACEHOLDER: programs offered -->
-                <select id="f-program" name="program">
+                <select id="f-program">
                   <option value="">Choose a program</option>
                   <option>Infants</option>
                   <option>Toddlers</option>
@@ -616,14 +616,14 @@
                 <legend>Desired start date</legend>
                 <div class="field-pair">
                   <label class="visually-hidden" for="f-start-month">Start month</label>
-                  <select id="f-start-month" name="start_month">
+                  <select id="f-start-month">
                     <option value="">Month</option>
                     <option>January</option><option>February</option><option>March</option><option>April</option>
                     <option>May</option><option>June</option><option>July</option><option>August</option>
                     <option>September</option><option>October</option><option>November</option><option>December</option>
                   </select>
                   <label class="visually-hidden" for="f-start-year">Start year</label>
-                  <select id="f-start-year" name="start_year">
+                  <select id="f-start-year">
                     <option value="">Year</option>
                     <option>2026</option><option>2027</option><option>2028</option>
                   </select>
@@ -633,7 +633,7 @@
             <div class="field">
               <label for="f-slot">Preferred tour day and time</label>
               <!-- PLACEHOLDER: tour slots -->
-              <select id="f-slot" name="tour_slot" aria-describedby="f-slot-hint">
+              <select id="f-slot" aria-describedby="f-slot-hint">
                 <option value="">Choose a time</option>
                 <option>Tuesday, 9:30 AM</option>
                 <option>Tuesday, 10:30 AM</option>
@@ -647,7 +647,7 @@
             </div>
             <div class="field">
               <label for="f-heard">How did you hear about us? <span class="optional">(optional)</span></label>
-              <select id="f-heard" name="heard">
+              <select id="f-heard">
                 <option value="">Choose one</option>
                 <option>Friend or family</option>
                 <option>Search engine</option>
@@ -660,7 +660,7 @@
             <!-- Honeypot: hidden from people, tempting for bots -->
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
-              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              <input id="f-website" type="text" tabindex="-1" autocomplete="off">
             </div>
 
             <!-- PLACEHOLDER: reCAPTCHA v3 -->

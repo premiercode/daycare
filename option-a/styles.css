@@ -1038,3 +1038,27 @@ html body > #main:last-of-type { padding-bottom: 0; }
   .feed__crop { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; }
   .feed__photo .feed__crop img { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: cover; object-position: 50% 52%; transform: scale(1.7); }
 }
+
+
+/* ---------- Accessibility fixes (WCAG 2.2 AA audit) ---------- */
+#day .overline, .day .overline { color: var(--ink); }
+.safety-strip :focus-visible { outline-color: var(--sun); }
+.sheet--night .ratio-card :focus-visible { outline-color: var(--ink); }
+@media (min-width: 640px) { .more-toggle { display: none; } }
+.form input, .form select { border: 2px solid #6B8486; }
+.field-error { margin: .35rem 0 0; color: var(--coral-text); font-size: .875rem; font-weight: 700; }
+.form__note { grid-column: 1 / -1; margin: 0; font-size: .875rem; color: var(--muted); }
+/* 2.2.2: no endless decorative loops */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__rays { animation: none; }
+  .hero__bubble { animation: pop .8s var(--spring) .9s both; }
+}
+/* 1.4.10 / 2.4.11: mobile menu fits short viewports */
+.nav-mobile nav { max-height: calc(100dvh - 10rem); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-height: 500px) {
+  .site-header { position: relative; }
+  .nav-mobile nav { max-height: none; overflow: visible; }
+}
+html { scroll-padding-top: 6rem; }
+.form input[aria-invalid="true"] { border-color: var(--coral-text); }
+.form input:focus-visible, .form select:focus-visible { border-color: var(--ink); }

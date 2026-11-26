@@ -32,6 +32,12 @@
 
     items.forEach(function (el) { io.observe(el); });
 
+    // A focused element must never sit inside a block that is still hidden
+    document.addEventListener('focusin', function (e) {
+      var r = e.target.closest && e.target.closest('.reveal:not(.in)');
+      if (r) { r.classList.add('in', 'done'); io.unobserve(r); }
+    });
+
     // Safety net: never leave content hidden (e.g. print, odd viewports)
     window.addEventListener('beforeprint', function () {
       items.forEach(function (el) { el.classList.add('in', 'done'); });
@@ -44,10 +50,15 @@
     menu.addEventListener('click', function (e) {
       if (e.target.closest('a')) menu.removeAttribute('open');
     });
+    // Close when focus leaves the menu, so it never covers the next focused element (WCAG 2.4.11)
+    menu.addEventListener('focusout', function (e) {
+      if (menu.hasAttribute('open') && !menu.contains(e.relatedTarget)) menu.removeAttribute('open');
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && menu.hasAttribute('open')) {
+        var inside = menu.contains(document.activeElement);
         menu.removeAttribute('open');
-        menu.querySelector('summary').focus();
+        if (inside) menu.querySelector('summary').focus();
       }
     });
   }
@@ -63,18 +74,24 @@
       e.preventDefault();
 
       // Honeypot: a filled "website" field means a bot. Still send nothing.
-      var hp = form.querySelector('[name="website"]');
+      var hp = document.getElementById('f-website');
       if (hp && hp.value) return;
 
       // Light validation so the preview behaves like the real form will
-      var firstBad = null;
+      var msgs = { 'f-name': 'Enter your name.', 'f-email': 'Enter your email address.', 'f-phone': 'Enter a phone number.', 'f-age': "Enter your child's age, or birth month and year." };
+      var firstBad = null, bad = 0;
       form.querySelectorAll('[required]').forEach(function (f) {
-        var ok = f.value.trim() !== '' && (f.type !== 'email' || /.+@.+\..+/.test(f.value));
-        f.setAttribute('aria-invalid', ok ? 'false' : 'true');
-        if (!ok && !firstBad) firstBad = f;
+        var v = f.value.trim();
+        var err = !v ? (msgs[f.id] || 'Fill in this field.')
+          : (f.type === 'email' && !/.+@.+\..+/.test(v)) ? 'Check the email address. It should look like name@example.com.' : '';
+        var el = document.getElementById(f.id + '-err');
+        f.setAttribute('aria-invalid', err ? 'true' : 'false');
+        if (el) { el.textContent = err; el.hidden = !err; }
+        if (err) { bad++; if (!firstBad) firstBad = f; }
       });
       if (firstBad) {
-        live.textContent = 'Please fill in the required fields marked with a star.';
+        msg.classList.remove('is-shown');
+        live.textContent = bad + (bad === 1 ? ' field needs' : ' fields need') + ' attention.';
         firstBad.focus();
         return;
       }
@@ -90,6 +107,8 @@
     form.addEventListener('input', function (e) {
       if (e.target.getAttribute('aria-invalid') === 'true' && e.target.value.trim() !== '') {
         e.target.setAttribute('aria-invalid', 'false');
+        var el = document.getElementById(e.target.id + '-err');
+        if (el) { el.textContent = ''; el.hidden = true; }
       }
     });
   }

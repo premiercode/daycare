@@ -607,28 +607,33 @@
         </figure>
       </div>
 
-      <form class="form reveal" action="#preview-only" method="get">
+      <form class="form reveal" action="#preview-only" method="get" aria-labelledby="tour-title">
+        <p class="form__note">Fields marked <span class="req">*</span> are required.</p>
         <div class="form__row">
           <label for="f-name">Parent name <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-name" name="parent_name" type="text" autocomplete="name" required>
+          <input id="f-name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <p class="field-error" id="f-name-err" hidden></p>
         </div>
         <div class="form__row form__row--half">
           <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <input id="f-email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+          <p class="field-error" id="f-email-err" hidden></p>
         </div>
         <div class="form__row form__row--half">
           <label for="f-phone">Phone <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+          <input id="f-phone" type="tel" autocomplete="tel" required aria-describedby="f-phone-err">
+          <p class="field-error" id="f-phone-err" hidden></p>
         </div>
         <div class="form__row">
           <label for="f-age">Child's age, or birth month and year <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-age" name="child_age" type="text" required aria-describedby="f-age-help">
+          <input id="f-age" type="text" required aria-describedby="f-age-help f-age-err">
           <p class="help" id="f-age-help">Expecting? Enter your due month.</p>
+          <p class="field-error" id="f-age-err" hidden></p>
         </div>
         <div class="form__row form__row--half">
           <label for="f-program">Program</label>
           <!-- PLACEHOLDER: programs offered -->
-          <select id="f-program" name="program">
+          <select id="f-program">
             <option value="">Choose a program</option>
             <option>Infants</option>
             <option>Toddlers</option>
@@ -643,14 +648,14 @@
           <legend>Desired start date</legend>
           <div class="form__pair">
             <label class="sr-only" for="f-start-m">Start month</label>
-            <select id="f-start-m" name="start_month">
+            <select id="f-start-m">
               <option value="">Month</option>
               <option>January</option><option>February</option><option>March</option><option>April</option>
               <option>May</option><option>June</option><option>July</option><option>August</option>
               <option>September</option><option>October</option><option>November</option><option>December</option>
             </select>
             <label class="sr-only" for="f-start-y">Start year</label>
-            <select id="f-start-y" name="start_year">
+            <select id="f-start-y">
               <option value="">Year</option>
               <option>2026</option><option>2027</option><option>2028</option>
             </select>
@@ -659,7 +664,7 @@
         <div class="form__row">
           <label for="f-slot">Preferred tour day and time (Sample slots)</label>
           <!-- PLACEHOLDER: tour slots (sample, confirm with client) -->
-          <select id="f-slot" name="tour_slot">
+          <select id="f-slot">
             <option value="">Choose a time</option>
             <option>Tuesday, 9:30 AM</option>
             <option>Tuesday, 10:30 AM</option>
@@ -672,7 +677,7 @@
         </div>
         <div class="form__row">
           <label for="f-heard">How did you hear about us? <span class="opt">(optional)</span></label>
-          <select id="f-heard" name="heard">
+          <select id="f-heard">
             <option value="">Choose one</option>
             <option>Friend or family</option>
             <option>Online search</option>
@@ -684,7 +689,7 @@
 
         <div class="hp" aria-hidden="true">
           <label for="f-website">Website</label>
-          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          <input id="f-website" type="text" tabindex="-1" autocomplete="off">
         </div>
 
         <!-- PLACEHOLDER: reCAPTCHA v3 -->
