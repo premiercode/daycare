@@ -27,6 +27,35 @@
     });
   }
 
+  /* Schedule tabs (small screens only, via CSS). Without JS both schedules stay visible. */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.sched-tabs [role="tab"]'));
+  if (tabs.length) {
+    var select = function (tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        var panel = document.getElementById(t.getAttribute("aria-controls"));
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", t.id);
+        if (on) panel.removeAttribute("data-inactive"); else panel.setAttribute("data-inactive", "");
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { select(tab, false); });
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+    select(tabs[0], false);
+  }
+
   /* Tour form: preview only. Nothing leaves the page. */
   var form = document.querySelector(".tour-form");
   if (!form) return;

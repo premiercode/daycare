@@ -29,7 +29,20 @@
         if (!entry.isIntersecting) return;
         navLinks.forEach(function (a) { a.classList.remove("is-current"); a.removeAttribute("aria-current"); });
         var link = byId[entry.target.id];
-        if (link) { link.classList.add("is-current"); link.setAttribute("aria-current", "true"); }
+        if (!link) {
+          var navRow = document.querySelector(".site-nav ul");
+          if (navRow) navRow.scrollTo({ left: 0 });
+        }
+        if (link) {
+          link.classList.add("is-current");
+          link.setAttribute("aria-current", "true");
+          // keep the active chip visible in the scrollable mobile row
+          var row = link.closest("ul");
+          if (row && row.scrollWidth > row.clientWidth) {
+            var target = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2;
+            row.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? "auto" : "smooth" });
+          }
+        }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     // The hero clears the highlight when scrolled back to the top

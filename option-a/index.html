@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:ital,wght@0,400..800;1,400..600&display=swap">
-<link rel="preload" as="image" href="../assets/img/playground-slides-blue-sky-1600.webp" imagesrcset="../assets/img/playground-slides-blue-sky-800.webp 800w, ../assets/img/playground-slides-blue-sky-1600.webp 1600w" imagesizes="(min-width: 960px) 44vw, 92vw">
+<link rel="preload" as="image" href="../assets/img/small-hand-blue-paint-1600.webp" imagesrcset="../assets/img/small-hand-blue-paint-800.webp 800w, ../assets/img/small-hand-blue-paint-1600.webp 1600w" imagesizes="(min-width: 960px) 40vw, 92vw">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -72,12 +72,18 @@
     <div class="hero__rays" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div class="hero__copy">
+        <figure class="hero__strip">
+          <img src="../assets/img/small-hand-blue-paint-800.webp"
+               srcset="../assets/img/small-hand-blue-paint-800.webp 800w, ../assets/img/small-hand-blue-paint-1600.webp 1600w"
+               sizes="92vw" width="800" height="534"
+               alt="A small hand covered in blue paint, fingers spread, with art supplies blurred behind">
+        </figure>
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Six weeks old through school age · Garland, TX</p>
         <h1 id="hero-title" class="hero__title">
           <span class="w"><span>Bright</span></span>
           <span class="w"><span>days</span></span>
           <span class="w"><span>for</span></span>
-          <span class="w"><span class="hl-coral">little</span></span>
+          <span class="w"><span class="hl-teal">little</span></span>
           <span class="w"><span>learners.</span></span>
         </h1>
         <p class="hero__lede">Infants, toddlers, twos, preschool and pre-K, plus after-school and summer camp, each with a play-based day built around that age.</p>
@@ -100,17 +106,17 @@
       <div class="hero__art">
         <div class="sun" aria-hidden="true"></div>
         <figure class="hero__arch">
-          <img src="../assets/img/playground-slides-blue-sky-1600.webp"
-               srcset="../assets/img/playground-slides-blue-sky-800.webp 800w, ../assets/img/playground-slides-blue-sky-1600.webp 1600w"
-               sizes="(min-width: 960px) 44vw, 92vw"
-               width="1600" height="1060" fetchpriority="high"
-               alt="Colorful playground with yellow, green and red slides under a clear blue sky">
+          <img src="../assets/img/small-hand-blue-paint-1600.webp"
+               srcset="../assets/img/small-hand-blue-paint-800.webp 800w, ../assets/img/small-hand-blue-paint-1600.webp 1600w"
+               sizes="(min-width: 960px) 40vw, 92vw"
+               width="1600" height="1067" fetchpriority="high"
+               alt="A small hand covered in blue paint, fingers spread, with art supplies blurred behind">
         </figure>
         <figure class="hero__bubble">
-          <img src="../assets/img/wooden-elephants-yellow-800.webp"
-               srcset="../assets/img/wooden-elephants-yellow-800.webp 800w, ../assets/img/wooden-elephants-yellow-1600.webp 1600w"
-               sizes="200px" width="800" height="572"
-               alt="Three small carved wooden elephants in a row against a bright yellow background">
+          <img src="../assets/img/playground-slides-blue-sky-800.webp"
+               srcset="../assets/img/playground-slides-blue-sky-800.webp 800w, ../assets/img/playground-slides-blue-sky-1600.webp 1600w"
+               sizes="200px" width="800" height="530"
+               alt="Colorful playground with yellow, green and red slides under a clear blue sky">
         </figure>
         <div class="hero__ticket" aria-hidden="true">
           <span class="hero__ticket-k">Open weekdays</span>
@@ -124,6 +130,18 @@
   <!-- ============ 1. PROGRAMS ============ -->
   <section class="sheet sheet--cream" id="programs" aria-labelledby="programs-title">
     <div class="wrap">
+      <!-- PLACEHOLDER: center safety features (sample, confirm with client) -->
+      <aside class="safety-strip" aria-labelledby="strip-title">
+        <p class="safety-strip__k" id="strip-title"><span class="safety-strip__shield" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M16 4l10 4v7c0 6.5-4.3 11-10 13-5.7-2-10-6.5-10-13V8l10-4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M11.5 16l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Safety first</p>
+        <ul class="safety-strip__list" role="list">
+          <li>Secure keypad entry at the front door. <span class="tag tag--dark">Sample</span></li>
+          <li>Camera-monitored classrooms. <span class="tag tag--dark">Sample</span></li>
+          <li>Every caregiver trained in pediatric CPR and first aid. <span class="tag tag--dark">Sample</span></li>
+          <li>Only adults on your authorized pickup list can collect your child. <span class="tag tag--dark">Sample</span></li>
+        </ul>
+        <a class="safety-strip__link" href="#safety">All safety and health details <span aria-hidden="true">↓</span></a>
+      </aside>
+
       <header class="section-head reveal">
         <p class="overline"><span class="num">01</span> Programs by age</p>
         <h2 id="programs-title" class="h2">A room for every <span class="hl-sun">stage</span>.</h2>
@@ -229,6 +247,7 @@
               <span class="tag">Sample schedule</span>
             </div>
             <p class="panel__note">This plan gives 90 minutes outdoors in two blocks, rest under 3 hours, and food at least every 3 hours.</p>
+            <input class="more-toggle" type="checkbox" id="more-1">
             <table class="sched">
               <caption class="sr-only">Sample schedule, preschool and pre-K room</caption>
               <thead><tr><th scope="col">Time</th><th scope="col">What happens</th></tr></thead>
@@ -248,6 +267,7 @@
                 <tr><th scope="row">5:00 to 6:30</th><td>Free choice centers and pickup</td></tr>
               </tbody>
             </table>
+            <label class="more-label" for="more-1"><span class="more-label__open">See the full day</span><span class="more-label__close">Show less</span></label>
           </div>
 
           <div class="panel panel--inf">
@@ -256,6 +276,7 @@
               <span class="tag">Sample schedule</span>
             </div>
             <p class="panel__note">Every baby follows their own rhythm.</p>
+            <input class="more-toggle" type="checkbox" id="more-2">
             <table class="sched">
               <caption class="sr-only">Sample schedule, infant room</caption>
               <thead><tr><th scope="col">Time</th><th scope="col">What happens</th></tr></thead>
@@ -271,6 +292,7 @@
                 <tr><th scope="row">4:30 to 6:30</th><td>Pickup and a recap of the day's feedings, naps and diapers</td></tr>
               </tbody>
             </table>
+            <label class="more-label" for="more-2"><span class="more-label__open">See the full day</span><span class="more-label__close">Show less</span></label>
           </div>
         </div>
 
@@ -337,6 +359,31 @@
         </li>
       </ul>
 
+      <div class="carers reveal" aria-labelledby="carers-title">
+        <div class="carers__head">
+          <h3 id="carers-title" class="h3 h3--big">Who will care for your child</h3>
+          <p>What Texas requires of caregivers at every licensed child-care center.</p>
+        </div>
+        <ul class="carers__grid" role="list">
+          <li class="carer">
+            <span class="carer__big carer__big--icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="40" height="40"><path d="M10 26c0-6 1-11 6-11s6 5 6 11M7 20c0-8 3.5-13 9-13s9 5 9 13M16 19v7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+            <p>Texas requires a fingerprint-based criminal history check, searched against Texas DPS and FBI records, for staff at licensed child-care centers.</p>
+          </li>
+          <li class="carer">
+            <span class="carer__big">24<small>hours</small></span>
+            <p>In Texas, new caregivers complete orientation and 24 clock hours of pre-service training.</p>
+          </li>
+          <li class="carer">
+            <span class="carer__big">24<small>every year</small></span>
+            <p>Caregivers complete at least 24 clock hours of training every year, and directors 30.</p>
+          </li>
+          <li class="carer">
+            <span class="carer__big carer__big--icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="40" height="40"><path d="M16 27s-11-6.6-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 7.4-11 14-11 14Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 12v8M12 16h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+            <p>Texas requires caregivers to hold current pediatric CPR and pediatric first aid certification, and at least one CPR-certified staff member on site whenever children are present.</p>
+          </li>
+        </ul>
+      </div>
+
       <div class="safety-lower">
         <div class="ratio-card reveal" id="ratios">
           <h3 class="h3">Staff-to-child ratios</h3>
@@ -368,15 +415,6 @@
             <h3 class="h3">Safe sleep for babies</h3>
             <p class="sleep-big">Back to sleep, in their own crib, every nap. No loose blankets, bumpers or soft toys.</p>
             <p>Each baby naps on their own schedule. Babies are fed on their own schedule from your written feeding plan. Young babies are held for bottles, and bottles are never propped.</p>
-          </div>
-
-          <div class="rules-card reveal">
-            <h3 class="h3">What Texas requires of every licensed center</h3>
-            <ul class="mini-list mini-list--light">
-              <li>Texas requires a fingerprint-based criminal history check, searched against Texas DPS and FBI records, for staff at licensed child-care centers.</li>
-              <li>In Texas, new caregivers complete orientation and 24 clock hours of pre-service training.</li>
-              <li>Caregivers complete at least 24 clock hours of training every year, and directors 30.</li>
-            </ul>
           </div>
 
           <a class="lookup reveal" href="https://www.hhs.texas.gov/services/safety/child-care" rel="noopener">
@@ -445,7 +483,7 @@
           </ul>
         </div>
 
-        <div class="phone reveal" role="img" aria-label="Sample daily report on a phone screen, showing a bottle, breakfast, a nap, a diaper check and a painting photo. Sample screen, not a real login.">
+        <div class="phone reveal" role="img" aria-label="Sample daily report on a phone screen, showing a bottle, breakfast, a nap, a diaper check and a photo of wooden toy elephants. Sample screen, not a real login.">
           <div class="phone__screen" aria-hidden="true">
             <div class="phone__notch"></div>
             <div class="phone__bar"><span>Today</span><span class="tag tag--tiny">Sample</span></div>
@@ -455,8 +493,8 @@
               <li><span class="feed__ic feed__ic--coral"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><b>Breakfast</b><small>Oatmeal and berries</small></span></li>
               <li><span class="feed__ic feed__ic--teal"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b>Nap</b><small>12:05 to 1:40 PM</small></span></li>
               <li><span class="feed__ic feed__ic--sun"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 7h18v3a9 9 0 0 1-18 0V7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b>Diaper check</b><small>2:10 PM</small></span></li>
-              <li class="feed__photo"><span class="feed__ic feed__ic--coral"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="7" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7l1.5-3h3L15 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><b>Photo</b><small>Painting time</small></span>
-                <img src="../assets/img/small-hand-blue-paint-800.webp" width="800" height="534" loading="lazy" alt="">
+              <li class="feed__photo"><span class="feed__ic feed__ic--coral"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="7" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7l1.5-3h3L15 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><b>Photo</b><small>Play time</small></span>
+                <img src="../assets/img/wooden-elephants-yellow-800.webp" width="800" height="572" loading="lazy" alt="">
               </li>
               <li class="feed__note"><b>Note from your child's teacher</b><small>A short note about the day appears here.</small></li>
             </ul>
@@ -601,10 +639,23 @@
             <option>Summer camp</option>
           </select>
         </div>
-        <div class="form__row form__row--half">
-          <label for="f-start">Desired start date</label>
-          <input id="f-start" name="start_month" type="month">
-        </div>
+        <fieldset class="form__row form__row--half form__fieldset">
+          <legend>Desired start date</legend>
+          <div class="form__pair">
+            <label class="sr-only" for="f-start-m">Start month</label>
+            <select id="f-start-m" name="start_month">
+              <option value="">Month</option>
+              <option>January</option><option>February</option><option>March</option><option>April</option>
+              <option>May</option><option>June</option><option>July</option><option>August</option>
+              <option>September</option><option>October</option><option>November</option><option>December</option>
+            </select>
+            <label class="sr-only" for="f-start-y">Start year</label>
+            <select id="f-start-y" name="start_year">
+              <option value="">Year</option>
+              <option>2026</option><option>2027</option><option>2028</option>
+            </select>
+          </div>
+        </fieldset>
         <div class="form__row">
           <label for="f-slot">Preferred tour day and time (Sample slots)</label>
           <!-- PLACEHOLDER: tour slots (sample, confirm with client) -->
