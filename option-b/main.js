@@ -32,6 +32,9 @@
         if (link) { link.classList.add("is-current"); link.setAttribute("aria-current", "true"); }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
+    // The hero clears the highlight when scrolled back to the top
+    var heroEl = document.getElementById("top");
+    if (heroEl) sectionObserver.observe(heroEl);
     Object.keys(byId).forEach(function (id) {
       var el = document.getElementById(id);
       if (el) sectionObserver.observe(el);

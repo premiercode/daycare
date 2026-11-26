@@ -280,8 +280,8 @@
   .hero {
     position: relative; isolation: isolate;
     min-height: min(100svh - 110px, 900px);
-    display: grid; align-items: center;
-    padding-block: clamp(2rem, 4.5vw, 4rem) clamp(4.5rem, 8vw, 7rem);
+    display: grid; align-items: start;
+    padding-block: clamp(1.75rem, 3.5vw, 3.25rem) clamp(4.5rem, 8vw, 7rem);
     overflow: clip;
     background:
       radial-gradient(60rem 40rem at 85% 10%, rgba(255, 200, 61, .35), transparent 60%),
@@ -296,7 +296,7 @@
     -webkit-mask: radial-gradient(closest-side, #000 15%, transparent 70%);
     mask: radial-gradient(closest-side, #000 15%, transparent 70%);
   }
-  .hero__grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
+  .hero__grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
   .eyebrow {
     display: inline-flex; align-items: center; gap: .6rem;
     padding: .45rem .95rem .45rem .7rem; border-radius: var(--r-pill);
@@ -358,7 +358,7 @@
 
   @media (min-width: 960px) {
     .hero__grid { grid-template-columns: 1.15fr .85fr; }
-    .hero__art { justify-self: end; width: min(100%, 540px); }
+    .hero__art { justify-self: end; width: min(100%, 540px, (100svh - 300px) * .8); min-width: 380px; margin-top: 1rem; }
   }
   @media (max-width: 959px) {
     .hero__art { width: min(86%, 440px); margin-top: .5rem; }
@@ -911,5 +911,21 @@
 @media (min-width: 2400px) {
   html { font-size: 125%; }
   :root { --wrap: 1800px; }
-  .hero__art { width: min(100%, 680px); }
+  .hero__art { width: min(100%, 680px, (100svh - 300px) * .8); }
+}
+
+/* ---- Switcher side effect (unlayered on purpose: the switcher's own <style> is unlayered and
+   pads the last element of each tag type among body's children). Restore intended values;
+   only the footer keeps the 5rem clearance. Specificity (0,2,2) beats its (0,1,3). ---- */
+html body > .skip:last-of-type { padding-bottom: .75rem; }
+html body > .preview-bar:last-of-type { padding-bottom: .6rem; }
+html body > .site-header:last-of-type { padding-bottom: 0; }
+html body > #main:last-of-type { padding-bottom: 0; }
+
+/* Mobile hero: keep both CTAs on one row so the hours and area lines clear the bottom-left corner */
+@media (max-width: 559px) {
+  .hero__ctas { gap: .6rem; margin-top: 1.5rem; }
+  .hero__ctas .btn--lg { min-height: 52px; padding: .8rem 1.1rem; font-size: 1rem; }
+  .hero__lede { font-size: 1.0625rem; margin-top: 1rem; }
+  .hero__facts { margin-top: 1.4rem; font-size: .9375rem; }
 }

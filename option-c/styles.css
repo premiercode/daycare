@@ -77,11 +77,17 @@ ul, ol { margin: 0; padding: 0; }
 
 /* ---------- Skip link ---------- */
 .skip-link {
-  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  position: absolute; left: 1rem; top: 0; z-index: 100; transform: translateY(-150%);
   background: var(--ink); color: var(--cream); padding: .75rem 1rem; border-radius: 8px;
   font-weight: 600; text-decoration: none;
 }
-.skip-link:focus { top: 1rem; }
+.skip-link:focus { transform: translateY(1rem); }
+
+/* Neutralise the option switcher's "body > :last-of-type" padding on our own body children
+   (the :not(#_) adds ID weight so these win over its later, (0,1,3) rule). Footer keeps its clearance. */
+html body > :is(.sprite, .site-header, .preview-bar, main):not(#_) { padding-bottom: 0; }
+html body > a.skip-link:not(#_) { padding-bottom: .75rem; }
+html body > footer.site-footer:not(#_) { padding-bottom: 6.5rem; }
 
 /* ---------- Buttons, tags ---------- */
 .btn {
@@ -151,6 +157,11 @@ ul, ol { margin: 0; padding: 0; }
   display: flex; align-items: center; min-height: 44px; padding: 0 .7rem;
   white-space: nowrap; text-decoration: none; font-weight: 500; font-size: .98rem;
 }
+@media (max-width: 899px) {
+  .site-nav ul { justify-content: space-between; gap: 0; }
+  .site-nav a { padding: 0 .4rem; font-size: .95rem; }
+}
+@media (max-width: 459px) { .nav-long { display: none; } }
 .site-nav a:hover { text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--gold); }
 .site-header__actions { grid-area: actions; display: flex; align-items: center; gap: 1rem; }
 .header-phone { display: none; align-items: center; gap: .4rem; text-decoration: none; font-weight: 600; white-space: nowrap; min-height: 44px; }
@@ -208,6 +219,14 @@ ul, ol { margin: 0; padding: 0; }
 .hero__facts dt { font-family: var(--hand); font-weight: 700; color: var(--gold); }
 .hero__facts dd { margin: 0; color: var(--cream-soft); font-size: .98rem; }
 .hero__photo { max-width: 26rem; justify-self: center; width: 88%; }
+/* Mobile order: copy and CTAs, then the photo, then hours and area,
+   so the switcher's bottom-left corner of the first screen only covers the photo. */
+@media (max-width: 899px) {
+  .hero__inner { gap: 0; }
+  .hero__copy { display: contents; }
+  .hero__photo { order: 1; margin: .75rem 0 2.5rem; }
+  .hero__facts { order: 2; }
+}
 
 .hills { display: block; width: 100%; }
 .hills--hero { position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(110px, 17vw, 250px); z-index: 0; }
