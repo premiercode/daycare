@@ -14,7 +14,9 @@
   li { display: grid; grid-template-columns: 160px 1fr; gap: 1rem; align-items: center; background: #fff; border: 1px solid #e3e3dc; border-radius: 10px; padding: .75rem; }
   li img { width: 160px; height: 107px; object-fit: cover; border-radius: 6px; }
   a { color: #0b5cad; }
-  .back a { display: inline-block; padding: .6rem .25rem; }
+  .back { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin: 1rem 0; }
+  .back span { flex-basis: 100%; }
+  .back a { display: inline-flex; align-items: center; min-height: 44px; }
   a:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
   @media (max-width: 480px) { li { grid-template-columns: 1fr; } li img { width: 100%; height: auto; aspect-ratio: 3/2; } }
 </style>
@@ -22,7 +24,7 @@
 <body>
 <main>
   <h1>Photo credits</h1>
-  <p class="back">Back to the design preview: <a href="option-a/">Option A</a> · <a href="option-b/">Option B</a> · <a href="option-c/">Option C</a></p>
+  <nav class="back" aria-label="Back to the design preview"><span>Back to the design preview:</span> <a href="option-a/">Option A</a> <a href="option-b/">Option B</a> <a href="option-c/">Option C</a></nav>
   <p class="note">Design preview. Firefly Hollow Early Learning is a fictional business created for a design demo. All photos are royalty-free stock images and do not show any real center, child or staff member.</p>
   <p>Photos come from Unsplash, Pexels and Pixabay and are used under each site&#39;s free license. Credit is given voluntarily.</p>
   <ul>
@@ -35,7 +37,6 @@
       <li><img src="assets/img/art-table-painting-palette-800.webp" alt="" width="160" height="107" loading="lazy"><span><strong>A paint-spattered table with a bright painting of flowers and hearts beside a palette</strong><br>Photo by <a href="https://unsplash.com/photos/2lAF0SmCEKM">Liana S</a> on Unsplash, <a href="https://unsplash.com/license">Unsplash License</a></span></li>
       <li><img src="assets/img/paint-palette-brushes-800.webp" alt="" width="160" height="107" loading="lazy"><span><strong>Red, blue, yellow and black paint on a palette with two paintbrushes</strong><br>Photo by <a href="https://unsplash.com/photos/se0GXEsgtPk">Andres Perez</a> on Unsplash, <a href="https://unsplash.com/license">Unsplash License</a></span></li>
       <li><img src="assets/img/low-shelf-wooden-toys-800.webp" alt="" width="160" height="107" loading="lazy"><span><strong>A low white shelf with wooden baby toys set out neatly in each section</strong><br>Photo by <a href="https://unsplash.com/photos/p_4lnpp2uVk">Carrie Allen</a> on Unsplash, <a href="https://unsplash.com/license">Unsplash License</a></span></li>
-      <li><img src="assets/img/classroom-doorway-wood-furniture-800.webp" alt="" width="160" height="107" loading="lazy"><span><strong>View through a doorway into a room with wooden tables, small chairs and low shelves</strong><br>Photo by <a href="https://unsplash.com/photos/N5zICWXBDuU">Compagnons</a> on Unsplash, <a href="https://unsplash.com/license">Unsplash License</a></span></li>
       <li><img src="assets/img/play-kitchen-tables-chairs-800.webp" alt="" width="160" height="107" loading="lazy"><span><strong>Child-sized white tables and chairs in front of a pretend kitchen set</strong><br>Photo by <a href="https://unsplash.com/photos/S76pM9zZrAE">Camila Mofsovich</a> on Unsplash, <a href="https://unsplash.com/license">Unsplash License</a></span></li>
       <li><img src="assets/img/wooden-blocks-rocket-800.webp" alt="" width="160" height="107" loading="lazy"><span><strong>Natural wooden blocks stacked into a rocket shape on a wooden table</strong><br>Photo by <a href="https://unsplash.com/photos/3lyDYaYj3pQ">Random Thinking</a> on Unsplash, <a href="https://unsplash.com/license">Unsplash License</a></span></li>
       <li><img src="assets/img/infant-hand-wooden-blocks-800.webp" alt="" width="160" height="107" loading="lazy"><span><strong>A baby's hand reaching into a tray of wooden blocks beside a fabric apple</strong><br>Photo by <a href="https://unsplash.com/photos/V2UzEUfMo2M">Seiya Maeda</a> on Unsplash, <a href="https://unsplash.com/license">Unsplash License</a></span></li>
@@ -61,7 +62,7 @@
       <li><img src="assets/img/sandbox-toy-truck-800.webp" alt="" width="160" height="107" loading="lazy"><span><strong>A bright blue, orange and green toy truck in a sandbox</strong><br>Photo by <a href="https://www.pexels.com/photo/toy-truck-on-sand-19810878/">wutthichai charoenburi</a> on Pexels, <a href="https://www.pexels.com/license/">Pexels License</a></span></li>
       <li><img src="assets/img/sand-toys-bucket-sieve-800.webp" alt="" width="160" height="107" loading="lazy"><span><strong>A red bucket, pink rake and yellow sieve in the sand beside a green hose</strong><br>Photo by <a href="https://www.pexels.com/photo/colorful-sandbox-toys-on-sunny-summer-day-33955230/">Çiğdem Bilgin</a> on Pexels, <a href="https://www.pexels.com/license/">Pexels License</a></span></li>
   </ul>
-  <p class="back">Back to the design preview: <a href="option-a/">Option A</a> · <a href="option-b/">Option B</a> · <a href="option-c/">Option C</a></p>
+  <nav class="back" aria-label="Back to the design preview"><span>Back to the design preview:</span> <a href="option-a/">Option A</a> <a href="option-b/">Option B</a> <a href="option-c/">Option C</a></nav>
 </main>
 </body>
 </html>

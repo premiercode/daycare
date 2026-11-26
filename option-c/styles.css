@@ -668,16 +668,16 @@ html body > footer.site-footer:not(#_) { padding-bottom: 6.5rem; }
 .field label { font-weight: 600; font-size: .95rem; }
 .field label span[aria-hidden] { color: var(--berry); }
 .optional { font-weight: 400; color: var(--ink-soft); }
-.field select {
-  -webkit-appearance: none; appearance: none; cursor: pointer;
-  padding-right: 2.75rem;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%2323264a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right .85rem center / 1.1rem no-repeat;
-}
 .field input::placeholder { color: #6b6d86; opacity: 1; }
 .field input, .field select {
   font: inherit; font-size: 1rem; color: var(--ink);
   min-height: 48px; padding: .55rem .8rem; width: 100%;
   background: #fff; border: 2px solid var(--ink-soft); border-radius: 10px;
+}
+.field select {
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  padding-right: 2.75rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%2323264a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right .85rem center / 1.1rem no-repeat;
 }
 .field input:hover, .field select:hover { border-color: var(--ink); }
 .field input:focus-visible, .field select:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--ink); }

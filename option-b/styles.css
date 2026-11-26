@@ -1284,7 +1284,7 @@ figure img { background: var(--oat-200); }
   .js .hero__copy > :nth-child(3) { animation-delay: 160ms; }
   .js .hero__copy > :nth-child(4) { animation-delay: 240ms; }
   .js .hero__copy > :nth-child(5) { animation-delay: 320ms; }
-  .js .hero__media .arch { animation: unveil 1400ms var(--ease) 150ms both; }
+  .js .hero__media .arch { animation: unveil 1400ms var(--ease) 150ms backwards; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1525,3 +1525,40 @@ html body > .site-footer.site-footer { padding-bottom: calc(5rem + var(--s-6)); 
 
 .safety-card .link-arrow { display: inline; line-height: 1.5; }
 .safety-card .link-arrow span { white-space: nowrap; }
+
+/* ==================== Review round 2 ==================== */
+/* B10: crop out the blank ceiling and give the arch a wood frame */
+.hero__media .arch {
+  box-shadow: 0 0 0 6px #dcc19b, 0 0 0 7px rgb(122 85 51 / 0.25), var(--shadow-lift);
+  background: #e7d6bd;
+}
+.hero__media .arch img {
+  transform: scale(1.32);
+  transform-origin: 56% 92%;
+}
+.arch--small { box-shadow: 0 0 0 5px #dcc19b, var(--shadow-lift); }
+
+/* B11: on mobile, show the photo right after the calls to action, before the facts */
+@media (max-width: 959px) {
+  .hero { padding-top: var(--s-5); }
+  .hero__inner { gap: 0; }
+  .hero__copy { display: contents; }
+  .hero__media { order: 5; margin-top: var(--s-6); max-width: 26rem; }
+  .hero__media .arch { aspect-ratio: 5 / 4; }
+  .hero__facts { order: 6; margin-top: var(--s-7); }
+  .hero__actions { margin-top: var(--s-5); }
+}
+@media (max-width: 559px) {
+  .eyebrow__place { display: none; }
+}
+
+/* B12: daily report intro, left-aligned with the chip on its own line */
+.report__copy, .report__copy h3 { text-align: left; }
+.report__copy p { text-wrap: pretty; }
+.report__label { margin-top: var(--s-3); }
+.report__label .sample-tag { margin: 0; white-space: nowrap; }
+@media (min-width: 1100px) {
+  .report { justify-items: stretch; }
+  .report .phone { justify-self: center; }
+  .report__copy { text-align: left; max-width: none; }
+}

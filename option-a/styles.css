@@ -1026,3 +1026,15 @@ html body > #main:last-of-type { padding-bottom: 0; }
   .hero__lede, .hero__facts { max-width: 40rem; }
   .hero__art { width: min(100%, 820px, (100svh - 300px) * .8); }
 }
+
+/* ===== Review round 2 ===== */
+@layer sections {
+  /* A12: Sample chip leads each strip item so columns align */
+  .safety-strip__list li { padding-left: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
+  .safety-strip__list li::before { display: none; }
+  /* A11: smaller descriptive labels under the 24s */
+  .carer__big small { max-width: 7.5rem; line-height: 1.15; }
+  /* A13: tight crop on the elephants so the shapes fill the tile */
+  .feed__crop { display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; }
+  .feed__photo .feed__crop img { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: cover; object-position: 50% 52%; transform: scale(1.7); }
+}
