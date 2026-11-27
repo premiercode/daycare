@@ -59,24 +59,12 @@
     });
   }
 
-  /* Scroll reveal: classes are added here, so without JS nothing is hidden */
+  /* Photo settle: classes are added here, so without JS nothing is hidden.
+     Only photos take part; text stays still. */
   if (!reduceMotion && "IntersectionObserver" in window) {
-    var revealTargets = document.querySelectorAll(
-      ".section-head, .program-feature__body, .program, .curriculum, .day__schedule, " +
-      ".safety-list li, .safety-card, .ratios, .menu-card, .report, .tuition__card, " +
-      ".tuition__badges, .faq, .steps, .tour__aside > *, .tour-form"
-    );
     var revealImages = document.querySelectorAll(
       ".program-feature__media, .day__media, .safety__media, .meals__media, .tour__media, .tuition__media"
     );
-    Array.prototype.forEach.call(revealTargets, function (el, i) {
-      el.classList.add("reveal");
-      // gentle stagger for siblings in lists
-      var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
-      el.style.transitionDelay = Math.min(idx, 5) * 70 + "ms";
-    });
-    Array.prototype.forEach.call(revealImages, function (el) { el.classList.add("reveal", "reveal-img"); });
-
     var revealObserver = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -85,7 +73,10 @@
         }
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    document.querySelectorAll(".reveal").forEach(function (el) { revealObserver.observe(el); });
+    Array.prototype.forEach.call(revealImages, function (el) {
+      el.classList.add("reveal-img");
+      revealObserver.observe(el);
+    });
   }
 
   /* Tour form: preview only. Validate kindly, never send. */

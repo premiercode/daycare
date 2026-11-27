@@ -1,10 +1,11 @@
 <!doctype html>
 <!--
   PITCH NOTE (Option C, Storybook)
-  Concept: the homepage reads like a warm picture book, where each age group is its own chapter,
-  photos are pasted into the pages like keepsakes, and fireflies drift out of a hollow tree at dusk.
-  Look first at: the hero "cover" and the "A chapter for every age" programs pages, then the
-  two-page Sample schedule spread and the tour form at the end of the story.
+  Concept: the homepage reads like a warm picture book, where each age group is its own chapter
+  (named by title, Infants through Summer camp), photos are pasted into the pages like keepsakes,
+  and the story runs from a sunrise cover to fireflies at dusk.
+  Look first at: the hero "cover" and the "A chapter for every age" programs pages, opening on the
+  Infants two-page spread, then the Sample schedule spread and the tour form at the end of the story.
 -->
 <html lang="en">
 <head>
@@ -50,6 +51,8 @@
   <symbol id="s-book" viewBox="0 0 64 64"><g stroke="#23264a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18c9-4 18-4 26 2 8-6 17-6 26-2v32c-9-4-18-4-26 2-8-6-17-6-26-2z" fill="#fffaf0"/><path d="M32 20v32" fill="none"/><path d="M12 26h12M12 32h10M40 26h12M40 32h9M40 38h11" fill="none" stroke="#8cc2d8" stroke-width="2.4"/><path d="M14 38l3-6 3 6M15 36h4" fill="none" stroke="#e8604c"/></g></symbol>
   <symbol id="s-backpack" viewBox="0 0 64 64"><g stroke="#23264a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12a8 8 0 0 1 16 0" fill="none"/><path d="M14 26a12 12 0 0 1 12-12h12a12 12 0 0 1 12 12v26a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="#79b06c"/><rect x="20" y="36" width="24" height="14" rx="3" fill="#f7c64a"/><path d="M20 42h24M30 28h4" fill="none"/></g></symbol>
   <symbol id="s-sun" viewBox="0 0 64 64"><g stroke="#23264a" stroke-width="2" stroke-linecap="round"><circle cx="32" cy="28" r="11" fill="#f7c64a"/><path d="M32 6v6M32 44v6M10 28h6M48 28h6M16.5 12.5l4 4M43.5 39.5l4 4M16.5 43.5l4-4M43.5 16.5l4-4" fill="none" stroke="#f08f2a" stroke-width="2.6"/><path d="M6 56c5-4 9-4 13 0s9 4 13 0 9-4 13 0 9 4 13 0" fill="none" stroke="#8cc2d8" stroke-width="2.6"/></g></symbol>
+  <symbol id="i-door" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28.5h24"/><path d="M8 28.5V6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v22"/><path d="M12 28.5V10h8v18.5"/><circle cx="18" cy="19.5" r="1" fill="currentColor"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="16" cy="16" r="5.5" fill="currentColor" fill-opacity=".25"/><path d="M16 3.5v4M16 24.5v4M3.5 16h4M24.5 16h4M7.2 7.2l2.8 2.8M22 22l2.8 2.8M7.2 24.8l2.8-2.8M22 10l2.8-2.8"/></g></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.3-1.6 2.3a12 12 0 0 0 7.3 7.3l2.3-1.6 3.3 2.6-1.4 3a3 3 0 0 1-3.2 1.6C9.3 21 3 14.7 2 8.1a3 3 0 0 1 1.6-3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -138,7 +141,7 @@
 
 <div class="wrap hero__inner">
       <div class="hero__copy">
-        <p class="hero__eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg> Child care and early learning in Garland,&nbsp;TX</p>
+        <p class="hero__eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-firefly"/></svg> Child care and early learning in Garland,&nbsp;TX</p>
         <h1 id="hero-title" class="hand">Every day is a new chapter.</h1>
         <!-- PLACEHOLDER: ages and programs offered -->
         <p class="hero__lead">Warm, play-based care for six weeks old through school age, plus summer camp. <span class="s">(Sample)</span></p>
@@ -187,16 +190,15 @@
   <!-- ===================== 1. PROGRAMS BY AGE ===================== -->
   <section class="section paper" id="programs" aria-labelledby="programs-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-firefly"/></svg> Programs by age</p>
+      <header class="section-head section-head--cover">
         <h2 id="programs-title" class="hand squiggle">A chapter for every age</h2>
         <p class="section-lead">Seven programs, from a baby's first weeks through school age and summer camp. Turn the pages to find your child's.</p>
         <!-- PLACEHOLDER: programs offered, program names and age ranges -->
         <p class="fine"><span class="tag">Sample</span> Program names and age groups are samples, not Texas licensing categories.</p>
       </header>
 
-      <!-- Chapter 1 as a full two-page spread -->
-      <article class="chapter chapter--spread turn" aria-labelledby="ch1">
+      <!-- Infants opens the book as a full two-page spread -->
+      <article class="chapter chapter--spread turn" aria-labelledby="ch-infants">
         <figure class="snapshot" style="--tilt:-2deg">
           <img src="../assets/img/felt-crib-mobile-1600.webp"
                srcset="../assets/img/felt-crib-mobile-800.webp 800w, ../assets/img/felt-crib-mobile-1600.webp 1600w"
@@ -205,19 +207,18 @@
         </figure>
         <div class="chapter__text">
           <svg class="spot" aria-hidden="true"><use href="#s-mobile"/></svg>
-          <h3 id="ch1" class="chapter__title"><span class="chapter__num">Chapter 1:</span> <span class="hand">Infants</span></h3>
+            <h3 id="ch-infants" class="chapter__title"><span class="hand">Infants</span></h3>
           <p class="chapter__ages">6 weeks to 12 months</p>
           <p class="chapter__line">Gentle, one-on-one care that follows your baby's own rhythm.</p>
           <ul class="chapter__list">
             <li>Supervised tummy time and floor play every day.</li>
             <li>Your baby's own feeding and nap rhythm, written down with you.</li>
           </ul>
-          <span class="folio" aria-hidden="true">1</span>
         </div>
       </article>
 
       <div class="chapter-grid">
-        <article class="chapter turn" aria-labelledby="ch2">
+        <article class="chapter turn" aria-labelledby="ch-toddlers">
           <figure class="snapshot" style="--tilt:1.6deg">
             <img src="../assets/img/rainbow-stacker-sunlight-1600.webp"
                  srcset="../assets/img/rainbow-stacker-sunlight-800.webp 668w, ../assets/img/rainbow-stacker-sunlight-1600.webp 1336w"
@@ -227,18 +228,17 @@
           </figure>
           <div class="chapter__text">
             <svg class="spot" aria-hidden="true"><use href="#s-rainbow"/></svg>
-          <h3 id="ch2" class="chapter__title"><span class="chapter__num">Chapter 2:</span> <span class="hand">Toddlers</span></h3>
+            <h3 id="ch-toddlers" class="chapter__title"><span class="hand">Toddlers</span></h3>
             <p class="chapter__ages">1 year</p>
             <p class="chapter__line">Room to walk, climb, babble and explore.</p>
             <ul class="chapter__list">
               <li>Lots of words, songs and picture books.</li>
               <li>Climbing, running and active play inside and out.</li>
             </ul>
-            <span class="folio" aria-hidden="true">2</span>
           </div>
         </article>
 
-        <article class="chapter turn" aria-labelledby="ch3">
+        <article class="chapter turn" aria-labelledby="ch-twos">
           <figure class="snapshot" style="--tilt:-1.4deg">
             <img src="../assets/img/colored-block-tower-1600.webp"
                  srcset="../assets/img/colored-block-tower-800.webp 667w, ../assets/img/colored-block-tower-1600.webp 1334w"
@@ -248,18 +248,17 @@
           </figure>
           <div class="chapter__text">
             <svg class="spot" aria-hidden="true"><use href="#s-blocks"/></svg>
-          <h3 id="ch3" class="chapter__title"><span class="chapter__num">Chapter 3:</span> <span class="hand">Twos</span></h3>
+            <h3 id="ch-twos" class="chapter__title"><span class="hand">Twos</span></h3>
             <p class="chapter__ages">2 years</p>
             <p class="chapter__line">Words, friends and first independence.</p>
             <ul class="chapter__list">
               <li>Potty learning at your child's pace, in step with home.</li>
               <li>First friendships and learning to take turns.</li>
             </ul>
-            <span class="folio" aria-hidden="true">3</span>
           </div>
         </article>
 
-        <article class="chapter turn" aria-labelledby="ch4">
+        <article class="chapter turn" aria-labelledby="ch-preschool">
           <figure class="snapshot" style="--tilt:1.2deg">
             <img src="../assets/img/art-table-painting-palette-1600.webp"
                  srcset="../assets/img/art-table-painting-palette-800.webp 800w, ../assets/img/art-table-painting-palette-1600.webp 1600w"
@@ -268,18 +267,17 @@
           </figure>
           <div class="chapter__text">
             <svg class="spot" aria-hidden="true"><use href="#s-paint"/></svg>
-          <h3 id="ch4" class="chapter__title"><span class="chapter__num">Chapter 4:</span> <span class="hand">Preschool</span></h3>
+            <h3 id="ch-preschool" class="chapter__title"><span class="hand">Preschool</span></h3>
             <p class="chapter__ages">3 years</p>
             <p class="chapter__line">Pretend play, stories and big questions.</p>
             <ul class="chapter__list">
               <li>Pretend play, blocks, art and sensory tables.</li>
               <li>Growing vocabulary through stories and conversation.</li>
             </ul>
-            <span class="folio" aria-hidden="true">4</span>
           </div>
         </article>
 
-        <article class="chapter turn" aria-labelledby="ch5">
+        <article class="chapter turn" aria-labelledby="ch-pre-k">
           <figure class="snapshot" style="--tilt:-1.8deg">
             <img src="../assets/img/alphabet-blocks-vintage-1600.webp"
                  srcset="../assets/img/alphabet-blocks-vintage-800.webp 800w, ../assets/img/alphabet-blocks-vintage-1600.webp 1600w"
@@ -288,18 +286,17 @@
           </figure>
           <div class="chapter__text">
             <svg class="spot" aria-hidden="true"><use href="#s-book"/></svg>
-          <h3 id="ch5" class="chapter__title"><span class="chapter__num">Chapter 5:</span> <span class="hand">Pre-K</span></h3>
+            <h3 id="ch-pre-k" class="chapter__title"><span class="hand">Pre-K</span></h3>
             <p class="chapter__ages">4 years</p>
             <p class="chapter__line">Getting ready for kindergarten through play.</p>
             <ul class="chapter__list">
               <li>Letter sounds, early writing and a love of books.</li>
               <li>Math through counting, measuring and building.</li>
             </ul>
-            <span class="folio" aria-hidden="true">5</span>
           </div>
         </article>
 
-        <article class="chapter turn" aria-labelledby="ch6">
+        <article class="chapter turn" aria-labelledby="ch-after-school">
           <figure class="snapshot" style="--tilt:1.5deg">
             <img src="../assets/img/classroom-bright-tables-1600.webp"
                  srcset="../assets/img/classroom-bright-tables-800.webp 800w, ../assets/img/classroom-bright-tables-1600.webp 1600w"
@@ -308,7 +305,7 @@
           </figure>
           <div class="chapter__text">
             <svg class="spot" aria-hidden="true"><use href="#s-backpack"/></svg>
-          <h3 id="ch6" class="chapter__title"><span class="chapter__num">Chapter 6:</span> <span class="hand">After-school</span></h3>
+            <h3 id="ch-after-school" class="chapter__title"><span class="hand">After-school</span></h3>
             <p class="chapter__ages">School age</p>
             <!-- PLACEHOLDER: pickup schools (never name a school or district) -->
             <p class="chapter__line">Snack, homework time and play, with Sample pickup from select nearby schools.</p>
@@ -316,11 +313,10 @@
               <li>A healthy snack after school.</li>
               <li>Quiet homework time, with help when asked.</li>
             </ul>
-            <span class="folio" aria-hidden="true">6</span>
           </div>
         </article>
 
-        <article class="chapter turn" aria-labelledby="ch7">
+        <article class="chapter turn" aria-labelledby="ch-summer-camp">
           <figure class="snapshot" style="--tilt:-1.2deg">
             <img src="../assets/img/sand-toys-bucket-sieve-1600.webp"
                  srcset="../assets/img/sand-toys-bucket-sieve-800.webp 800w, ../assets/img/sand-toys-bucket-sieve-1600.webp 1600w"
@@ -329,14 +325,13 @@
           </figure>
           <div class="chapter__text">
             <svg class="spot" aria-hidden="true"><use href="#s-sun"/></svg>
-          <h3 id="ch7" class="chapter__title"><span class="chapter__num">Chapter 7:</span> <span class="hand">Summer camp</span></h3>
+            <h3 id="ch-summer-camp" class="chapter__title"><span class="hand">Summer camp</span></h3>
             <p class="chapter__ages">School age</p>
             <p class="chapter__line">Weekly themes, outdoor fun and creative projects.</p>
             <ul class="chapter__list">
               <li>Weekly themes, field days and water play.</li>
               <li>Lots of outdoor time, with shade and water breaks.</li>
             </ul>
-            <span class="folio" aria-hidden="true">7</span>
           </div>
         </article>
       </div>
@@ -349,10 +344,9 @@
   <section class="section paper paper--alt" id="day" aria-labelledby="day-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg> A day in the life</p>
-        <h2 id="day-title" class="hand squiggle">How a day unfolds</h2>
+        <h2 id="day-title" class="hand squiggle">A day in the life</h2>
         <!-- PLACEHOLDER: daily schedules -->
-        <p class="section-lead">Two rooms, two rhythms. Babies set their own pace; older children follow a steady, playful plan. <span class="tag">Sample schedule</span></p>
+        <p class="section-lead">Babies set their own pace in the infant room. Older children follow a steady, playful plan. <span class="tag">Sample schedule</span></p>
       </header>
 
       <div class="sched-tabs" role="tablist" aria-label="Sample schedules">
@@ -404,7 +398,7 @@
         </div>
       </div>
 
-      <div class="curriculum turn">
+      <div class="curriculum">
         <div class="collage">
         <figure class="snapshot" style="--tilt:-2.2deg">
           <img src="../assets/img/wooden-alphabet-train-letters-1600.webp"
@@ -420,7 +414,6 @@
         </figure>
         </div>
         <div class="curriculum__text">
-          <p class="kicker">Curriculum</p>
           <h3 class="hand curriculum__title">Learning through play</h3>
           <!-- PLACEHOLDER: curriculum framework -->
           <p class="curriculum__quote">Our play-based curriculum is planned around the Texas Infant, Toddler, and Three-Year-Old Early Learning Guidelines and the Texas Prekindergarten Guidelines. <span class="s">(Sample)</span></p>
@@ -440,14 +433,13 @@
   <!-- ===================== 3. SAFETY AND HEALTH ===================== -->
   <section class="section paper" id="safety" aria-labelledby="safety-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg> Safety and health</p>
-        <h2 id="safety-title" class="hand squiggle">Safe and sound, all day long</h2>
+      <header class="section-head section-head--side">
+        <h2 id="safety-title" class="hand squiggle">Safety and health</h2>
         <p class="section-lead">The part every parent reads twice. Here is how children are kept safe, and how you can check any licensed Texas center for yourself.</p>
       </header>
 
       <div class="safety-grid">
-        <div class="card card--page turn">
+        <div class="card card--page">
           <h3 class="hand card__title">At the door and in every room <span class="tag">Sample</span></h3>
           <!-- PLACEHOLDER: center safety features -->
           <ul class="promise-list">
@@ -459,7 +451,7 @@
           </ul>
         </div>
 
-        <div class="card card--page turn" id="ratios">
+        <div class="card card--page" id="ratios">
           <h3 class="hand card__title">Staff-to-child ratios</h3>
           <p class="ratio-claim">We meet or exceed Texas minimum staff-to-child ratios. <span class="s">(Sample)</span></p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Texas minimum ratios table">
@@ -483,7 +475,7 @@
       </div>
 
       <div class="safety-trio">
-        <div class="card card--night turn">
+        <div class="card card--night">
           <svg class="sleep-art" viewBox="0 0 220 90" aria-hidden="true">
             <path d="M58 10a34 34 0 1 0 40 44 27 27 0 0 1-40-44z" fill="#f9e7b3"/>
             <g fill="#f9e7b3"><use href="#i-sparkle" x="120" y="14" width="14" height="14"/><use href="#i-sparkle" x="160" y="44" width="10" height="10"/><use href="#i-sparkle" x="190" y="12" width="16" height="16"/></g>
@@ -498,7 +490,7 @@
           </ul>
         </div>
 
-        <div class="card card--page turn">
+        <div class="card card--page">
           <h3 class="hand card__title">What Texas asks of caregivers</h3>
           <ul class="plain-list">
             <li>Texas requires a fingerprint-based criminal history check, searched against Texas DPS and FBI records, for staff at licensed child-care centers.</li>
@@ -508,7 +500,7 @@
           </ul>
         </div>
 
-        <div class="card card--page turn">
+        <div class="card card--page card--lookup">
           <h3 class="hand card__title">Check any center's record</h3>
           <p>Parents can look up any licensed Texas center's inspection history on Search Texas Child Care, run by Texas HHSC.</p>
           <p><a class="link-arrow" href="https://www.hhs.texas.gov/services/safety/child-care" rel="noopener">Search Texas Child Care at Texas HHSC</a></p>
@@ -523,14 +515,13 @@
   <section class="section paper paper--alt" id="meals" aria-labelledby="meals-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-plate"/></svg> Meals and parent communication</p>
-        <h2 id="meals-title" class="hand squiggle">Snack time and notes home</h2>
+        <h2 id="meals-title" class="hand squiggle">Meals, snacks and notes home</h2>
         <p class="section-lead">Good food on a steady rhythm, and a picture of the day waiting for you at pickup.</p>
       </header>
 
       <div class="meals-grid">
-        <div class="recipe-card turn">
-          <h3 class="hand recipe-card__title">Sample menu <span class="tag">Sample</span></h3>
+        <div class="recipe-card">
+          <h3 class="hand recipe-card__title">Sample menu</h3>
           <!-- PLACEHOLDER: weekly menu -->
           <dl class="menu">
             <div><dt>Breakfast</dt><dd>Oatmeal and berries, milk</dd></div>
@@ -548,7 +539,7 @@
           <p class="recipe-card__allergy"><strong>Tell us about allergies at enrollment and we'll plan around them at every meal.</strong></p>
         </div>
 
-        <div class="report turn">
+        <div class="report">
           <div class="phone" aria-labelledby="report-title" role="figure">
             <div class="phone__screen">
               <div class="phone__bar"><span>Today</span><span class="tag tag--small">Sample screen</span></div>
@@ -578,25 +569,24 @@
   <!-- ===================== 5. TUITION + FAQ + ENROLLMENT + BADGES ===================== -->
   <section class="section paper" id="tuition" aria-labelledby="tuition-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> Tuition, questions and enrollment</p>
-        <h2 id="tuition-title" class="hand squiggle">The practical pages</h2>
-        <p class="section-lead">Costs, common questions and the four small steps from first visit to first day.</p>
+      <header class="section-head section-head--side">
+        <h2 id="tuition-title" class="hand squiggle">Tuition and enrollment</h2>
+        <p class="section-lead">Rates are by phone for now. Below that, common questions and the enrollment steps.</p>
       </header>
 
       <div class="practical">
         <div class="practical__side">
-          <div class="card card--page tuition turn">
+          <div class="card card--page tuition">
             <h3 class="hand card__title">Tuition</h3>
             <!-- PLACEHOLDER: tuition -->
             <p class="tuition__call">Call for current rates: <a href="tel:+19725550128">(972) 555-0128</a> <span class="s">(Sample)</span></p>
             <div class="tuition__illustrative">
-              <p class="tag">Illustrative pricing</p>
+              <p class="tag">Sample</p>
               <p>Illustrative pricing: about $205 to $230 per week for full-time care, depending on age. Sample figures for design review only.</p>
             </div>
           </div>
 
-          <div class="card card--page badges turn">
+          <div class="card card--page badges">
             <h3 class="hand card__title">Quality ratings</h3>
             <!-- PLACEHOLDER: quality ratings and accreditation (only once earned) -->
             <ul class="pills">
@@ -607,7 +597,7 @@
           </div>
         </div>
 
-        <div class="faq turn">
+        <div class="faq">
           <h3 class="hand faq__title">Frequently asked questions</h3>
           <details>
             <summary>What ages do you serve?</summary>
@@ -649,16 +639,17 @@
         </div>
       </div>
 
-      <div class="journey turn">
-        <h3 class="hand journey__title">Four steps to a first day <span class="tag">Sample</span></h3>
+      <div class="journey">
+        <h3 class="hand journey__title">From a first visit to a first day <span class="tag">Sample</span></h3>
         <svg class="journey__path" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
           <path d="M40 70C180 10 300 110 450 60S720 10 820 60s260 50 340 0" fill="none" stroke="#c9a35a" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <path d="M1146 46l18 12-21 6" fill="none" stroke="#c9a35a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <ol class="journey__steps">
-          <li><span class="stone" aria-hidden="true">1</span><h4>Schedule a tour.</h4><p>Pick a time that works for you.</p></li>
-          <li><span class="stone" aria-hidden="true">2</span><h4>Visit and meet the teachers.</h4><p>See the classrooms and ask anything.</p></li>
-          <li><span class="stone" aria-hidden="true">3</span><h4>Reserve your spot.</h4><p>Complete the enrollment forms and share immunization records.</p></li>
-          <li><span class="stone" aria-hidden="true">4</span><h4>First day.</h4><p>We'll plan a gentle start together.</p></li>
+          <li><span class="stone" aria-hidden="true"><svg><use href="#i-pencil"/></svg></span><h4>Schedule a tour.</h4><p>Pick a time that works for you.</p></li>
+          <li><span class="stone" aria-hidden="true"><svg><use href="#i-door"/></svg></span><h4>Visit and meet the teachers.</h4><p>See the classrooms and ask anything.</p></li>
+          <li><span class="stone" aria-hidden="true"><svg><use href="#i-list"/></svg></span><h4>Reserve your spot.</h4><p>Complete the enrollment forms and share immunization records.</p></li>
+          <li><span class="stone stone--end" aria-hidden="true"><svg><use href="#i-sun"/></svg></span><h4>First day.</h4><p>We'll plan a gentle start together.</p></li>
         </ol>
         <p class="fine journey__fine">Immunization records that meet Texas DSHS requirements are due at enrollment.</p>
       </div>
@@ -681,7 +672,6 @@
 
     <div class="wrap closing__inner">
       <div class="closing__copy">
-        <p class="kicker kicker--light"><svg class="ico" aria-hidden="true"><use href="#i-firefly"/></svg> The next chapter</p>
         <h2 id="tour-title" class="hand">Come for a visit</h2>
         <p class="closing__lead">Visit and meet the teachers. See the classrooms and ask anything.</p>
         <ul class="closing__facts">
